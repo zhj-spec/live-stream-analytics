@@ -1,0 +1,65 @@
+# ============================================================================
+# Live Streaming E-Commerce Analytics System - Python Dependencies
+# ============================================================================
+
+# Core Framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.6.0
+PyYAML==6.0.2
+
+# Database
+SQLAlchemy[asyncio]==2.0.35
+alembic==1.13.3
+aiosqlite==0.20.0
+PyMySQL==1.1.1
+psycopg2-binary==2.9.9
+
+# Redis
+redis==5.1.1
+
+# Kafka
+aiokafka==0.12.0
+kafka-python-ng==2.2.3
+
+# HBase
+happybase==1.2.0
+thrift==0.21.0
+thrift-sasl==0.4.3
+
+# Hive
+pyhive==0.7.0
+impyla==0.19.1
+
+# Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.12
+
+# Observability
+structlog==24.4.0
+prometheus-client==0.21.1
+prometheus-fastapi-instrumentator==7.1.0
+
+# Data Generation (Simulator)
+faker==30.8.2
+numpy==2.1.3
+jieba==0.42.1
+
+# Async
+httpx==0.28.1
+websockets==14.1
+aiohttp==3.11.7
+
+# System Monitoring
+psutil==6.1.0
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
+
+# Development Tools
+black==24.10.0
+isort==5.13.2
+mypy==1.13.0

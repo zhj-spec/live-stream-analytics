@@ -1,0 +1,63 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: livedata-cluster
+    environment: development
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['localhost:9093']
+
+rule_files:
+  - "rules/alert_rules.yml"
+
+scrape_configs:
+  # Backend API
+  - job_name: 'backend'
+    metrics_path: '/api/v1/monitoring/metrics'
+    static_configs:
+      - targets: ['backend:8000']
+        labels:
+          service: 'backend-api'
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Kafka metrics (via JMX exporter)
+  - job_name: 'kafka'
+    static_configs:
+      - targets:
+          - 'hadoop01:9300'
+          - 'hadoop02:9300'
+          - 'hadoop03:9300'
+        labels:
+          service: 'kafka-broker'
+
+  # Flink metrics
+  - job_name: 'flink'
+    static_configs:
+      - targets:
+          - 'hadoop02:9249'
+        labels:
+          service: 'flink-jobmanager'
+
+  # Redis
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+        labels:
+          service: 'redis'
+
+  # Node exporter (system metrics per VM)
+  - job_name: 'node'
+    static_configs:
+      - targets:
+          - 'hadoop01:9100'
+          - 'hadoop02:9100'
+          - 'hadoop03:9100'
+        labels:
+          type: 'vm'

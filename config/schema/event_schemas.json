@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Live Streaming Event Schemas",
+  "description": "All event type schemas for the live-streaming e-commerce analytics system",
+  "event_types": {
+    "viewer_enter": {
+      "description": "A user enters a live room",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "viewer_enter" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "enter_source": { "type": "string", "enum": ["feed", "search", "follow", "share", "recommend"] },
+            "device": { "type": "string", "enum": ["ios", "android", "web", "unknown"] }
+          },
+          "required": ["enter_source"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    },
+    "viewer_leave": {
+      "description": "A user leaves a live room",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "viewer_leave" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "watch_duration_seconds": { "type": "number", "minimum": 0 },
+            "leave_reason": { "type": "string", "enum": ["manual", "timeout", "app_background", "connection_lost"] }
+          },
+          "required": ["watch_duration_seconds"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    },
+    "comment": {
+      "description": "A user sends a comment/chat message",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "comment" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "comment_id": { "type": "string" },
+            "text": { "type": "string", "maxLength": 500 },
+            "mentions_product": { "type": "boolean" },
+            "product_id": { "type": "string" }
+          },
+          "required": ["comment_id", "text"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    },
+    "order": {
+      "description": "A user places an order",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "order" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "order_id": { "type": "string" },
+            "product_id": { "type": "string" },
+            "product_name": { "type": "string" },
+            "quantity": { "type": "integer", "minimum": 1 },
+            "unit_price": { "type": "number", "minimum": 0 },
+            "total_amount": { "type": "number", "minimum": 0 },
+            "is_first_order": { "type": "boolean" }
+          },
+          "required": ["order_id", "product_id", "product_name", "quantity", "unit_price", "total_amount"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    },
+    "product_show": {
+      "description": "Host introduces/showcases a product",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "product_show" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "product_id": { "type": "string" },
+            "product_name": { "type": "string" },
+            "show_type": { "type": "string", "enum": ["intro", "detail", "flash_sale", "pin", "trial"] },
+            "duration_seconds": { "type": "number" }
+          },
+          "required": ["product_id", "product_name", "show_type"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    },
+    "room_start": {
+      "description": "A live room starts broadcasting",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "room_start" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "host_id": { "type": "string" },
+            "host_name": { "type": "string" },
+            "category": { "type": "string" },
+            "title": { "type": "string" },
+            "expected_duration_minutes": { "type": "number" }
+          },
+          "required": ["host_id", "host_name", "category"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    },
+    "room_end": {
+      "description": "A live room stops broadcasting",
+      "properties": {
+        "event_id": { "type": "string", "format": "uuid" },
+        "event_type": { "const": "room_end" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "room_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "end_reason": { "type": "string", "enum": ["manual", "timeout", "violation", "connection_lost"] },
+            "total_duration_seconds": { "type": "number" },
+            "peak_viewers": { "type": "integer" },
+            "total_orders": { "type": "integer" },
+            "total_gmv": { "type": "number" }
+          },
+          "required": ["end_reason", "total_duration_seconds"]
+        },
+        "source": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+    }
+  },
+  "event_envelope": {
+    "description": "Unified event wrapper for Kafka messages",
+    "properties": {
+      "event_id": { "type": "string", "format": "uuid" },
+      "event_type": { "type": "string", "enum": ["viewer_enter", "viewer_leave", "comment", "order", "product_show", "room_start", "room_end"] },
+      "timestamp": { "type": "string", "format": "date-time" },
+      "room_id": { "type": "string" },
+      "user_id": { "type": "string" },
+      "payload": { "type": "object" },
+      "source": { "type": "string", "default": "simulator" },
+      "version": { "type": "string", "default": "1.0" }
+    },
+    "required": ["event_id", "event_type", "timestamp", "room_id", "user_id", "payload"]
+  }
+}

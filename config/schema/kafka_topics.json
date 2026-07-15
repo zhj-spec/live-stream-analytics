@@ -1,0 +1,84 @@
+{
+  "topics": [
+    {
+      "name": "live_raw_events",
+      "partitions": 6,
+      "replication_factor": 2,
+      "retention_ms": 604800000,
+      "retention_bytes": 53687091200,
+      "key_field": "room_id",
+      "description": "All raw simulator/crawler events; partitioned by room_id for locality",
+      "config": {
+        "cleanup.policy": "delete",
+        "compression.type": "snappy",
+        "max.message.bytes": 1048576,
+        "min.insync.replicas": 1
+      }
+    },
+    {
+      "name": "live_viewer_metrics",
+      "partitions": 3,
+      "replication_factor": 2,
+      "retention_ms": 259200000,
+      "key_field": "room_id",
+      "description": "Per-room real-time viewer statistics",
+      "config": {
+        "cleanup.policy": "delete",
+        "compression.type": "snappy",
+        "max.message.bytes": 524288
+      }
+    },
+    {
+      "name": "live_sales_metrics",
+      "partitions": 3,
+      "replication_factor": 2,
+      "retention_ms": 259200000,
+      "key_field": "room_id",
+      "description": "Per-room real-time sales statistics (GMV, orders, AOV)",
+      "config": {
+        "cleanup.policy": "delete",
+        "compression.type": "snappy",
+        "max.message.bytes": 524288
+      }
+    },
+    {
+      "name": "live_sentiment_metrics",
+      "partitions": 3,
+      "replication_factor": 2,
+      "retention_ms": 259200000,
+      "key_field": "room_id",
+      "description": "Per-room comment sentiment analysis results",
+      "config": {
+        "cleanup.policy": "delete",
+        "compression.type": "snappy",
+        "max.message.bytes": 524288
+      }
+    },
+    {
+      "name": "live_hot_products",
+      "partitions": 2,
+      "replication_factor": 2,
+      "retention_ms": 86400000,
+      "key_field": "product_id",
+      "description": "Global hot product ranking by composite score",
+      "config": {
+        "cleanup.policy": "delete",
+        "compression.type": "snappy",
+        "max.message.bytes": 1048576
+      }
+    },
+    {
+      "name": "live_anomaly_alerts",
+      "partitions": 1,
+      "replication_factor": 3,
+      "retention_ms": 2592000000,
+      "key_field": "alert_type",
+      "description": "Anomaly detection alerts (viewer/sales spikes, sentiment crashes)",
+      "config": {
+        "cleanup.policy": "delete",
+        "compression.type": "snappy",
+        "max.message.bytes": 524288
+      }
+    }
+  ]
+}
